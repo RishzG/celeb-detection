@@ -1,0 +1,32 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment
+.env
+.venv/
+env/
+venv/
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Data and outputs
+kaggle.json
+logs/
+models/
+data/raw/
+data/processed/
+outputs/
+
+# Checkpoints
+*.ckpt
+*.pth
+
+# OS files
+.DS_Store
+Thumbs.db
