@@ -1,0 +1,8 @@
+﻿defaults:
+  - base
+  - override /model: resnet50
+  - _self_
+
+trainer:
+  max_epochs: 35
+

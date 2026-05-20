@@ -1,0 +1,11 @@
+﻿defaults:
+  - base
+  - override /model: efficientnet_b0
+  - _self_
+
+data:
+  batch_size: 40
+
+trainer:
+  max_epochs: 35
+

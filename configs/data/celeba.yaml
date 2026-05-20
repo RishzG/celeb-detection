@@ -1,0 +1,40 @@
+﻿name: celeba
+root_dir: data/raw/celeba
+split_dir: data/processed/celeba/splits
+class_map_path: data/processed/celeba/class_mapping.json
+stats_path: data/processed/celeba/stats.json
+image_size: 224
+batch_size: 128
+num_workers: 4
+pin_memory: true
+persistent_workers: true
+prefetch_factor: 4
+shuffle: true
+use_bbox: true
+bbox_margin: 0.25
+train_split: train
+val_split: val
+test_split: test
+augmentations:
+  random_horizontal_flip: 0.5
+  random_resized_crop:
+    scale: [0.7, 1.0]
+    ratio: [0.85, 1.15]
+  color_jitter:
+    brightness: 0.25
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.02
+  gaussian_blur:
+    kernel_size: 3
+    sigma: [0.1, 1.5]
+  random_grayscale: 0.1
+  random_erasing:
+    p: 0.2
+    scale: [0.02, 0.12]
+    ratio: [0.3, 3.3]
+  eval_resize: 256
+balanced_sampling:
+  enabled: true
+  classes_per_batch: 32
+  samples_per_class: 4

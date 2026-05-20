@@ -1,0 +1,10 @@
+﻿name: resnet18
+pretrained: true
+embedding_dim: 512
+classifier_dropout: 0.1
+freeze_backbone_epochs: 1
+arcface:
+  margin: 0.35
+  scale: 16.0
+  easy_margin: false
+backbone_lr_multiplier: 0.2

@@ -1,0 +1,10 @@
+﻿name: efficientnet_b0
+pretrained: true
+embedding_dim: 512
+classifier_dropout: 0.3
+freeze_backbone_epochs: 3
+arcface:
+  margin: 0.45
+  scale: 30.0
+  easy_margin: false
+backbone_lr_multiplier: 0.05
