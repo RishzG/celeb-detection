@@ -30,3 +30,8 @@ outputs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Generated artifacts
+*.xlsx
+~$*
+prompt_summary.txt

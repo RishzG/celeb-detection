@@ -55,31 +55,48 @@ Class imbalance in CelebA (some celebrities have many more images than others) w
 ```
 celeb-detection/
 ├── configs/
-│   ├── data/celeba.yaml          # dataset paths, augmentation params
-│   ├── model/                    # per-backbone hyperparameters
-│   └── train/                    # training schedules
+│   ├── data/
+│   │   └── celeba.yaml                   # dataset paths, augmentation params
+│   ├── model/
+│   │   ├── resnet18.yaml
+│   │   ├── resnet50.yaml
+│   │   └── efficientnet_b0.yaml
+│   └── train/
+│       ├── base.yaml
+│       ├── resnet18.yaml
+│       ├── resnet50.yaml
+│       └── efficientnet_b0.yaml
 ├── docs/
-│   ├── IE 7615 Discriminative Deep Learning Project.pdf
 │   └── Learning_face_similarities_for_face_verification_u.pdf
 ├── notebooks/
-│   ├── colab_training.ipynb      # end-to-end Colab training notebook
+│   ├── colab_training.ipynb              # end-to-end Colab training notebook
 │   └── face-detection-and-resnet-50.ipynb
 ├── scripts/
-│   ├── download_celeba.py        # Kaggle → data/raw/
-│   ├── prepare_celeba.py         # generate train/val/test splits
-│   ├── train.py                  # Hydra + Lightning training entry point
-│   ├── evaluate.py               # checkpoint evaluation
-│   └── predict_single.py        # single-image inference CLI
+│   ├── download_celeba.py                # Kaggle → data/raw/
+│   ├── prepare_celeba.py                 # generate train/val/test splits
+│   ├── train.py                          # Hydra + Lightning training entry point
+│   ├── evaluate.py                       # checkpoint evaluation
+│   ├── predict_single.py                 # single-image inference CLI
+│   ├── copy_celebrity_images.py          # utility to copy/organise raw images
+│   ├── create_celebrity_excel.py         # generate per-identity statistics workbook
+│   └── verify_excel.py                   # validate Excel output
 ├── src/
 │   ├── data/
-│   │   ├── celeba.py             # LightningDataModule for CelebA
-│   │   ├── samplers.py           # balanced / weighted samplers
-│   │   └── transforms.py        # train/eval transform builders
-│   └── models/
-│       ├── backbones.py          # ResNet18, ResNet50, EfficientNet-B0 factory
-│       └── classifier.py        # LightningModule with ArcFace head
-├── make_multiceleb_collages.py   # synthetic multi-celebrity composite generator
-├── celebrity_statistics*.xlsx    # per-identity image count statistics
+│   │   ├── celeba.py                     # LightningDataModule for CelebA
+│   │   ├── samplers.py                   # balanced / weighted samplers
+│   │   └── transforms.py                # train/eval transform builders
+│   ├── models/
+│   │   ├── backbones.py                  # ResNet18, ResNet50, EfficientNet-B0 factory
+│   │   └── classifier.py                # LightningModule with ArcFace head
+│   ├── training/
+│   └── utils/
+├── make_multiceleb_collages.py           # synthetic multi-celebrity composite generator
+├── test_dataloader.py                    # smoke test for the data pipeline
+├── celebrity_statistics.xlsx
+├── celebrity_statistics_complete.xlsx
+├── celebrity_statistics_full.xlsx
+├── celebrity_statistics_with_images.xlsx
+├── prompt_summary.txt
 └── requirements.txt
 ```
 
@@ -164,8 +181,8 @@ python scripts/predict_single.py --checkpoint models/<checkpoint>.ckpt --image p
 
 ---
 
-## Project report
+## Reference paper
 
-Full methodology, ablation study, and results are documented in:
+Face similarity and verification methodology referenced from:
 
-`docs/IE 7615 Discriminative Deep Learning Project.pdf`
+`docs/Learning_face_similarities_for_face_verification_u.pdf`
