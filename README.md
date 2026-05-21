@@ -69,17 +69,14 @@ celeb-detection/
 ├── docs/
 │   └── Learning_face_similarities_for_face_verification_u.pdf
 ├── notebooks/
-│   ├── colab_training.ipynb              # end-to-end Colab training notebook
-│   └── face-detection-and-resnet-50.ipynb
+│   └── colab_training.ipynb              # end-to-end Colab training notebook
 ├── scripts/
 │   ├── download_celeba.py                # Kaggle → data/raw/
 │   ├── prepare_celeba.py                 # generate train/val/test splits
 │   ├── train.py                          # Hydra + Lightning training entry point
 │   ├── evaluate.py                       # checkpoint evaluation
 │   ├── predict_single.py                 # single-image inference CLI
-│   ├── copy_celebrity_images.py          # utility to copy/organise raw images
-│   ├── create_celebrity_excel.py         # generate per-identity statistics workbook
-│   └── verify_excel.py                   # validate Excel output
+│   └── copy_celebrity_images.py          # utility to copy/organise raw images
 ├── src/
 │   ├── data/
 │   │   ├── celeba.py                     # LightningDataModule for CelebA
@@ -91,12 +88,7 @@ celeb-detection/
 │   ├── training/
 │   └── utils/
 ├── make_multiceleb_collages.py           # synthetic multi-celebrity composite generator
-├── test_dataloader.py                    # smoke test for the data pipeline
-├── celebrity_statistics.xlsx
-├── celebrity_statistics_complete.xlsx
-├── celebrity_statistics_full.xlsx
-├── celebrity_statistics_with_images.xlsx
-├── prompt_summary.txt
+├── test_dataloader.py                    # dataloader throughput benchmark
 └── requirements.txt
 ```
 
@@ -181,8 +173,8 @@ python scripts/predict_single.py --checkpoint models/<checkpoint>.ckpt --image p
 
 ---
 
-## Reference paper
+## Reference
 
-Face similarity and verification methodology referenced from:
+Face similarity and verification methodology:
 
 `docs/Learning_face_similarities_for_face_verification_u.pdf`
